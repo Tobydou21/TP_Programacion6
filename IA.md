@@ -111,3 +111,5 @@
 ### Problemas encontrados y cómo se resolvieron
 * **Encabezado de región que no se actualizaba:** primero se probó una solución con `NgZone` y `ChangeDetectorRef`; después se simplificó, leyendo el valor del evento `ionChange`, y se quitó el código que no hacía falta.
 * **Datos incorrectos en `paises.json`:** La moneda de Zimbabue aparecía como "Pula botsuano" (moneda de Botsuana); se corrigió a "ZiG (oro de Zimbabue)". El área de Ciudad del Vaticano era 0 en vez de 0.44 km². Las capitales de Eslovenia y Guinea-Bisáu no estaban en español.
+
+* **APK:** configuración de Android con Capacitor y generación del APK guiadas por Claude.
