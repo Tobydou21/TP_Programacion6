@@ -17,8 +17,8 @@
         <p>No se pudieron cargar los países.</p>
         <ion-button color="primary" (click)="cargarPaises()">Reintentar</ion-button>
     </div>
-    <p class="ion-padding-start" *ngif="!cargando && !error">
-        Paises encontrados: {{paisesFiltrados.length}}
+    <p class="ion-padding-start" *ngIf="!cargando && !error">
+        Países encontrados: {{ paisesFiltrados.length }}
     </p>
     <ion-list *ngIf="!cargando && !error && paisesFiltrados.length > 0">
         <ion-item button *ngFor="let pais of paisesFiltrados" (click)="verDetalle(pais)">
