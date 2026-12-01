@@ -11,6 +11,7 @@ import { PaisesService } from '../../services/paises.service';
 export class RegionesPage implements OnInit {
     regiones = ['América', 'Europa', 'Asia', 'África', 'Oceanía'];
     regionSeleccionada = 'América';
+    terminoBusqueda: string = '';
     paises: Pais[] = [];
     paisesRegion: Pais[] = [];
     cargando = true;
@@ -51,8 +52,19 @@ export class RegionesPage implements OnInit {
     }
 
     filtrarPorRegion(): void {
+        const texto = this.normalizar(this.terminoBusqueda.trim());
+
         this.paisesRegion = this.paises.filter(
-            (p) => p.region === this.regionSeleccionada
+            (p) =>
+                p.region === this.regionSeleccionada &&
+                (this.normalizar(p.nombre).includes(texto) ||
+                    this.normalizar(p.capital).includes(texto))
         );
+    }
+    private normalizar(texto: string): string {
+        return texto
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
     }
 }

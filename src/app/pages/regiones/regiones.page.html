@@ -9,6 +9,11 @@
             </ion-segment-button>
         </ion-segment>
     </ion-toolbar>
+    <ion-toolbar>
+        <ion-searchbar placeholder="Busca un pais en esta region" [(ngModel)]="terminoBusqueda"
+            (ionInput)="filtrarPorRegion()">
+        </ion-searchbar>
+    </ion-toolbar>
 </ion-header>
 
 <ion-content>
@@ -26,7 +31,9 @@
             <span>{{ regionSeleccionada }}</span>
             <span class="contador-region">{{ paisesRegion.length }}</span>
         </div>
-
+        <div class="ion-text-center ion-padding" *ngIf="paisesRegion.length === 0">
+            <p>No se encontraron países en esta región.</p>
+        </div>
         <ion-list>
             <ion-item *ngFor="let pais of paisesRegion" [routerLink]="['/detalle-pais', pais.codigo]">
                 <ion-thumbnail slot="start">

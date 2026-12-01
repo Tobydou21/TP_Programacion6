@@ -16,22 +16,20 @@
 
     <div *ngIf="!cargando && !error && paises.length > 0">
         <ion-list>
-            <ion-item>
-                <ion-select label="Primer país" labelPlacement="stacked" [(ngModel)]="codigoPais1"
-                    (ionChange)="actualizarComparacion()">
-                    <ion-select-option *ngFor="let p of paises" [value]="p.codigo">
-                        {{ p.nombre }}
-                    </ion-select-option>
-                </ion-select>
+            <ion-item button (click)="abrirSelector(1)">
+                <ion-label>
+                    <p>Primer país</p>
+                    <h2>{{ pais1?.nombre }}</h2>
+                </ion-label>
+                <ion-icon slot="end" name="search-outline"></ion-icon>
             </ion-item>
 
-            <ion-item>
-                <ion-select label="Segundo país" labelPlacement="stacked" [(ngModel)]="codigoPais2"
-                    (ionChange)="actualizarComparacion()">
-                    <ion-select-option *ngFor="let p of paises" [value]="p.codigo">
-                        {{ p.nombre }}
-                    </ion-select-option>
-                </ion-select>
+            <ion-item button (click)="abrirSelector(2)">
+                <ion-label>
+                    <p>Segundo país</p>
+                    <h2>{{ pais2?.nombre }}</h2>
+                </ion-label>
+                <ion-icon slot="end" name="search-outline"></ion-icon>
             </ion-item>
         </ion-list>
 
@@ -125,4 +123,33 @@
             </ion-card-content>
         </ion-card>
     </div>
+
+    <ion-modal [isOpen]="modalAbierto" (didDismiss)="cerrarSelector()">
+        <ng-template>
+            <ion-header>
+                <ion-toolbar color="primary">
+                    <ion-title>Elegir país</ion-title>
+                    <ion-buttons slot="end">
+                        <ion-button (click)="cerrarSelector()">Cerrar</ion-button>
+                    </ion-buttons>
+                </ion-toolbar>
+                <ion-toolbar>
+                    <ion-searchbar placeholder="Buscar país..." [(ngModel)]="busqueda" (ionInput)="filtrarOpciones()">
+                    </ion-searchbar>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content>
+                <p class="ion-text-center" *ngIf="opciones.length === 0">No se encontraron países.</p>
+
+                <ion-list>
+                    <ion-item button *ngFor="let p of opciones" (click)="elegirPais(p.codigo)">
+                        <ion-label>{{ p.nombre }}</ion-label>
+                        <ion-icon slot="end" name="checkmark-outline" color="primary" *ngIf="estaElegido(p.codigo)">
+                        </ion-icon>
+                    </ion-item>
+                </ion-list>
+            </ion-content>
+        </ng-template>
+    </ion-modal>
 </ion-content>

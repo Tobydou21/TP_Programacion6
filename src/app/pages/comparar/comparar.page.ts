@@ -14,6 +14,10 @@ export class CompararPage implements OnInit {
     codigoPais2: string = 'BRA';
     pais1?: Pais;
     pais2?: Pais;
+    modalAbierto = false;
+    selectorActivo = 1;
+    busqueda: string = '';
+    opciones: Pais[] = [];
     cargando = true;
     error = false;
 
@@ -58,5 +62,45 @@ export class CompararPage implements OnInit {
             return 0;
         }
         return Math.abs(this.pais1.area - this.pais2.area);
+    }
+
+    abrirSelector(numero: number): void {
+        this.selectorActivo = numero;
+        this.busqueda = '';
+        this.filtrarOpciones();
+        this.modalAbierto = true;
+    }
+
+    cerrarSelector(): void {
+        this.modalAbierto = false;
+    }
+
+    filtrarOpciones(): void {
+        const texto = this.normalizar(this.busqueda.trim());
+        this.opciones = this.paises.filter((p) =>
+            this.normalizar(p.nombre).includes(texto)
+        );
+    }
+
+    elegirPais(codigo: string): void {
+        if (this.selectorActivo === 1) {
+            this.codigoPais1 = codigo;
+        } else {
+            this.codigoPais2 = codigo;
+        }
+        this.actualizarComparacion();
+        this.cerrarSelector();
+    }
+
+    estaElegido(codigo: string): boolean {
+        const actual = this.selectorActivo === 1 ? this.codigoPais1 : this.codigoPais2;
+        return codigo === actual;
+    }
+
+    private normalizar(texto: string): string {
+        return texto
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
     }
 }
