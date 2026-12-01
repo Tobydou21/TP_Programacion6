@@ -65,11 +65,11 @@
 ## Etapa 4: Pestaña Regiones
 
 ### Prompts principales
-* Filtrado de países por continente (`América`, `Europa`, `Asia`, `África`, `Oceanía`) mediante `ion-segment` desplazable, contador con `ion-badge` y navegación al detalle mediante `[routerLink]`.
+* Filtrado de países por continente (`América`, `Europa`, `Asia`, `África`, `Oceanía`) mediante `ion-segment` desplazable, contador de países y navegación al detalle mediante `[routerLink]`.
 
 ### Partes generadas con ayuda de IA
 * Lógica de filtrado por región y estados `cargando` / `error` en `RegionesPage`.
-* Template con `ion-segment`, `ion-badge` y `[routerLink]="['/detalle-pais', pais.codigo]"`, más la importación de `RouterModule` en `RegionesPageModule`.
+* Template con `ion-segment`, contador y `[routerLink]="['/detalle-pais', pais.codigo]"`, más la importación de `RouterModule` en `RegionesPageModule`.
 
 ### Problemas encontrados y cómo se resolvieron
 * **Archivos pendientes de guardado antes del commit:** En un primer intento de commit, los cambios de `src/app/pages/regiones/` no estaban guardados en VS Code y quedaron fuera del repositorio remoto; se guardaron todos los archivos con `Ctrl + K, S` y se subieron en un commit dedicado.
@@ -105,20 +105,22 @@
 * Validación `codigoPais1 !== codigoPais2` en `comparar.page.html` con mensaje "Elegí dos países diferentes."
 * Refactor de `DetallePaisPage` con método `cargarPais()`, propiedad `error`, spinner de carga y botón de reintento.
 * Reescritura completa de `README.md` con secciones de instalación, componentes y capturas.
-* Capturas de pantalla generadas con Claude.
-* Versión corregida de `README.md`, `IA.md` y `regiones.page.ts` preparada con Claude.
+* Capturas de pantalla.
+* Versión corregida de `README.md`, `IA.md` y `regiones.page.ts` 
 
 ### Problemas encontrados y cómo se resolvieron
 * **Encabezado de región que no se actualizaba:** primero se probó una solución con `NgZone` y `ChangeDetectorRef`; después se simplificó, leyendo el valor del evento `ionChange`, y se quitó el código que no hacía falta.
 * **Datos incorrectos en `paises.json`:** La moneda de Zimbabue aparecía como "Pula botsuano" (moneda de Botsuana); se corrigió a "ZiG (oro de Zimbabue)". El área de Ciudad del Vaticano era 0 en vez de 0.44 km². Las capitales de Eslovenia y Guinea-Bisáu no estaban en español.
 
-* **APK:** configuración de Android con Capacitor y generación del APK.
+---
 
 ## Etapa 7: Últimos cambios
 
-### Partes realizadas con ayuda de 
+### Partes realizadas con ayuda de Claude
 * Incorporación de Palestina para completar 195 países.
 * Color principal verde en la aplicación.
 * Buscador por país o capital en la pestaña Regiones.
-* Ventana con buscador para elegir los países en Comparar.
+* Ventana con buscador (`ion-modal`) para elegir los países en Comparar, en reemplazo de `ion-select`.
 * Configuración de Android con Capacitor y guía para generar el APK.
+* Actualización de `README.md` e `IA.md`.
+* Capturas de pantalla y PDF con el escenario de uso (imágenes y textos).

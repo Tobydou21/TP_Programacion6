@@ -1,6 +1,6 @@
 # Explorador de Países
 
-Aplicación móvil híbrida desarrollada con **Ionic 9** y **Angular 21** para explorar información geográfica y cultural de 194 países de los cinco continentes, con funcionamiento 100 % offline.
+Aplicación móvil híbrida desarrollada con **Ionic 9** y **Angular 21** para explorar información geográfica y cultural de 195 países de los cinco continentes, con funcionamiento 100 % offline.
 
 * **Estudiante:** Tobias Ramirez
 * **Asignatura:** Programación VI — Ingeniería Informática (Universidad del Norte)
@@ -11,17 +11,18 @@ Aplicación móvil híbrida desarrollada con **Ionic 9** y **Angular 21** para e
 ## Funcionalidades principales
 
 1. **Países (`/tabs/paises`):**
-   * Listado ordenado alfabéticamente de 194 países con su bandera, nombre y capital.
+   * Listado ordenado alfabéticamente de 195 países (193 miembros de la ONU y 2 Estados observadores) con su bandera, nombre y capital.
    * Buscador en tiempo real por nombre de país o capital, insensible a mayúsculas y tildes.
    * Indicador de carga (`ion-spinner`) y manejo de error con botón **Reintentar**.
 2. **Detalle del país (`/detalle-pais/:codigo`):**
    * Ficha individual con bandera completa, código ISO, capital, región, subregión, área formateada en km², idiomas oficiales y moneda.
    * Indicador de carga, manejo de error con botón **Reintentar** y navegación de regreso mediante `ion-back-button`.
 3. **Regiones (`/tabs/regiones`):**
-   * Selector horizontal (`ion-segment`) por continente: **América (35)**, **Europa (45)**, **Asia (46)**, **África (54)** y **Oceanía (14)**.
+   * Selector horizontal (`ion-segment`) por continente: **América (35)**, **Europa (45)**, **Asia (47)**, **África (54)** y **Oceanía (14)**.
+   * Buscador por país o capital dentro de la región seleccionada.
    * Contador dinámico de países por región y acceso directo al detalle de cada país.
 4. **Comparar (`/tabs/comparar`):**
-   * Selección de dos países mediante `ion-select` para comparar lado a lado bandera, capital, región, subregión, superficie en km², idiomas y moneda.
+   * Selección de dos países desde una ventana (`ion-modal`) con buscador, para comparar lado a lado bandera, capital, región, subregión, superficie en km², idiomas y moneda.
    * Botón para intercambiar los países seleccionados.
    * Validación que avisa cuando se selecciona el mismo país en ambos campos.
 
@@ -31,8 +32,8 @@ Aplicación móvil híbrida desarrollada con **Ionic 9** y **Angular 21** para e
 
 Los datos se generaron a partir del repositorio abierto **[mledoze/countries](https://github.com/mledoze/countries)**. Los datos y las banderas se guardan dentro del proyecto, así que la app no consulta servicios externos para cargarlos.
 
-* **Datos estructurados:** `src/assets/data/paises.json` (194 países de América, Europa, Asia, África y Oceanía).
-* **Banderas:** `src/assets/banderas/*.png` (194 imágenes descargadas de [flagcdn.com](https://flagcdn.com)).
+* **Datos estructurados:** `src/assets/data/paises.json` (195 países de América, Europa, Asia, África y Oceanía).
+* **Banderas:** `src/assets/banderas/*.png` (195 imágenes descargadas de [flagcdn.com](https://flagcdn.com)).
 
 ---
 
@@ -59,7 +60,7 @@ Los datos se generaron a partir del repositorio abierto **[mledoze/countries](ht
 
 ## Componentes de Ionic usados
 `ion-searchbar`, `ion-list`, `ion-item`, `ion-thumbnail`, `ion-label`, `ion-segment`,
-`ion-segment-button`, `ion-select`, `ion-select-option`, `ion-card`, `ion-grid`,
+`ion-segment-button`, `ion-modal`, `ion-buttons`, `ion-card`, `ion-grid`,
 `ion-spinner`, `ion-button`, `ion-back-button`, `ion-icon`
 
 ---
@@ -93,3 +94,5 @@ Los datos se generaron a partir del repositorio abierto **[mledoze/countries](ht
 | Regiones | Comparar |
 |:---:|:---:|
 | <img src="screenshots/regiones.png" width="250"> | <img src="screenshots/comparar.png" width="250"> |
+
+[Ver PDF con capturas de las pestañas en uso](capturas-escenario-de-uso.pdf)
