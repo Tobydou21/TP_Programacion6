@@ -2,7 +2,7 @@
 
 * **Proyecto:** Explorador de Países
 * **Estudiante:** Tobias Ramirez
-* **Herramientas de IA utilizadas:** Claude y Google Gemini
+* **Herramientas de IA utilizadas:** Claude 
 * **Stack técnico:** Ionic 9, Angular 21, TypeScript 5.9, arquitectura basada en `NgModules` (`standalone: false`).
 
 ---
@@ -113,3 +113,12 @@
 * **Datos incorrectos en `paises.json`:** La moneda de Zimbabue aparecía como "Pula botsuano" (moneda de Botsuana); se corrigió a "ZiG (oro de Zimbabue)". El área de Ciudad del Vaticano era 0 en vez de 0.44 km². Las capitales de Eslovenia y Guinea-Bisáu no estaban en español.
 
 * **APK:** configuración de Android con Capacitor y generación del APK.
+
+## Etapa 7: Últimos cambios
+
+### Partes realizadas con ayuda de 
+* Incorporación de Palestina para completar 195 países.
+* Color principal verde en la aplicación.
+* Buscador por país o capital en la pestaña Regiones.
+* Ventana con buscador para elegir los países en Comparar.
+* Configuración de Android con Capacitor y guía para generar el APK.
