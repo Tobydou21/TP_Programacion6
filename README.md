@@ -95,4 +95,4 @@ Los datos se generaron a partir del repositorio abierto **[mledoze/countries](ht
 |:---:|:---:|
 | <img src="screenshots/regiones.png" width="250"> | <img src="screenshots/comparar.png" width="250"> |
 
-[Ver PDF con capturas de las pestañas en uso](capturas-escenario-de-uso.pdf)
+[Ver PDF con capturas de las pestañas en uso](TobiasRamirez_ExploradordePaíses.pdf)

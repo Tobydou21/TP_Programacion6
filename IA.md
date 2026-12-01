@@ -2,14 +2,8 @@
 
 * **Proyecto:** Explorador de Países
 * **Estudiante:** Tobias Ramirez
-* **Herramientas de IA utilizadas:** Claude 
+* **Herramientas de IA utilizadas:** Claude, Gemini
 * **Stack técnico:** Ionic 9, Angular 21, TypeScript 5.9, arquitectura basada en `NgModules` (`standalone: false`).
-
----
-
-## Roles de cada herramienta de IA
-* **Claude:** Estructura base inicial del proyecto, diseño del comparador de países, revisiones de código y calidad (estados de carga/error con botón de reintento, búsqueda insensible a tildes, validación de países distintos en Comparar y ajustes visuales de banderas).
-* **Google Gemini:** Configuración de `Zone.js` y `HttpClient` en Angular 21, generación del dataset local `paises.json` y banderas desde `mledoze/countries`, implementación paso a paso de servicios/rutas/páginas, depuración en PowerShell y redacción de documentación.
 
 ---
 
@@ -87,8 +81,7 @@
 * Documentación completa del proyecto en `README.md`.
 
 ### Problemas encontrados y cómo se resolvieron
-* **Selección duplicada en Comparar:** Si el usuario elegía el mismo país en ambos selectores, se mostraba una comparación redundante; se añadió una validación con `*ngIf` para mostrar un aviso claro hasta que elija dos países distintos.   
-
+* **Selección duplicada en Comparar:** Si el usuario elegía el mismo país en ambos selectores, se mostraba una comparación redundante; se añadió una validación con `*ngIf` para mostrar un aviso claro hasta que elija dos países distintos.
 
 ---
 
@@ -99,6 +92,7 @@
 * Descarga automatizada de 194 banderas en formato PNG desde `flagcdn.com` a `src/assets/banderas/`.
 * Corrección del encabezado de región en `RegionesPage`, que no se actualizaba al cambiar de continente.
 * Correcciones de calidad: validación de mismo país en Comparar, spinner/error/reintento en Detalle, `object-fit: contain` en banderas de Países, y corrección de datos erróneos (Zimbabue, Ciudad del Vaticano, Eslovenia, Guinea-Bisáu).
+
 ### Partes generadas con ayuda de IA
 * Script Node.js (`build_paises.mjs`) para extraer, traducir y generar `paises.json` con 194 países desde `mledoze/countries`.
 * Script Node.js (`download_flags.mjs`) para descargar y validar las 194 banderas PNG.
@@ -106,7 +100,7 @@
 * Refactor de `DetallePaisPage` con método `cargarPais()`, propiedad `error`, spinner de carga y botón de reintento.
 * Reescritura completa de `README.md` con secciones de instalación, componentes y capturas.
 * Capturas de pantalla.
-* Versión corregida de `README.md`, `IA.md` y `regiones.page.ts` 
+* Versión corregida de `README.md`, `IA.md` y `regiones.page.ts`
 
 ### Problemas encontrados y cómo se resolvieron
 * **Encabezado de región que no se actualizaba:** primero se probó una solución con `NgZone` y `ChangeDetectorRef`; después se simplificó, leyendo el valor del evento `ionChange`, y se quitó el código que no hacía falta.
@@ -116,7 +110,7 @@
 
 ## Etapa 7: Últimos cambios
 
-### Partes realizadas con ayuda de Claude
+### Partes generadas con ayuda de IA
 * Incorporación de Palestina para completar 195 países.
 * Color principal verde en la aplicación.
 * Buscador por país o capital en la pestaña Regiones.
