@@ -11,7 +11,7 @@ import { PaisesService } from '../../services/paises.service';
 export class CompararPage implements OnInit {
     paises: Pais[] = [];
     codigoPais1: string = 'PRY';
-    codigoPais2: string = 'ARG';
+    codigoPais2: string = 'BRA';
     pais1?: Pais;
     pais2?: Pais;
     cargando = true;

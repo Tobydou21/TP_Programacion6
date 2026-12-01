@@ -2654,5 +2654,18 @@
     ],
     "moneda": "ZiG (oro de Zimbabue)",
     "bandera": "assets/banderas/zwe.png"
+  },
+  {
+    "codigo": "PSE",
+    "nombre": "Palestina",
+    "capital": "Ramala",
+    "region": "Asia",
+    "subregion": "Asia Occidental",
+    "area": 6220,
+    "idiomas": [
+      "Árabe"
+    ],
+    "moneda": "Nuevo séquel israelí",
+    "bandera": "assets/banderas/pse.png"
   }
 ]

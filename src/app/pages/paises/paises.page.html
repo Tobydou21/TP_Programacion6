@@ -1,5 +1,5 @@
 <ion-header>
-    <ion-toolbar>
+    <ion-toolbar color="primary">
         <ion-title>Países</ion-title>
     </ion-toolbar>
     <ion-toolbar>
@@ -15,9 +15,11 @@
 
     <div class="ion-text-center ion-padding" *ngIf="error">
         <p>No se pudieron cargar los países.</p>
-        <ion-button (click)="cargarPaises()">Reintentar</ion-button>
+        <ion-button color="primary" (click)="cargarPaises()">Reintentar</ion-button>
     </div>
-
+    <p class="ion-padding-start" *ngif="!cargando && !error">
+        Paises encontrados: {{paisesFiltrados.length}}
+    </p>
     <ion-list *ngIf="!cargando && !error && paisesFiltrados.length > 0">
         <ion-item button *ngFor="let pais of paisesFiltrados" (click)="verDetalle(pais)">
             <ion-thumbnail slot="start">
