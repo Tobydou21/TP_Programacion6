@@ -4,7 +4,7 @@ Aplicación móvil híbrida desarrollada con **Ionic 9** y **Angular 21** para e
 
 * **Estudiante:** Tobias Ramirez
 * **Asignatura:** Programación VI — Ingeniería Informática (Universidad del Norte)
-* **Repositorio:** https://github.com/Tobydou21/TP_Programacion6
+
 
 ---
 
